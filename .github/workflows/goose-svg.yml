@@ -1,4 +1,4 @@
-name: Animated Goose SVG
+name: Animated Farm SVG
 
 on:
   schedule:
@@ -6,51 +6,273 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-goose:
+  build-farm:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Generate Goose SVG
+      - name: Generate Farm SVG
         run: |
           cat << 'EOF' > goose.svg
-          <svg width="600" height="110" viewBox="0 0 600 110" xmlns="http://www.w3.org/2000/svg">
+          <svg width="800" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
             <style>
-              .walk { animation: move 8s linear infinite; }
-              .honk { animation: blink 8s linear infinite; font-family: monospace; font-weight: bold; fill: #38BDF8; }
-              @keyframes move {
+              /* Animaciones generales */
+              @keyframes walk-goose {
                 0% { transform: translateX(-80px); }
-                100% { transform: translateX(620px); }
+                100% { transform: translateX(880px); }
               }
-              @keyframes blink {
-                0%, 35%, 55%, 100% { opacity: 0; }
-                40%, 50% { opacity: 1; }
+              @keyframes peck-chicken {
+                0%, 100% { transform: rotate(0deg); }
+                30%, 50% { transform: rotate(15deg); }
+                40% { transform: rotate(-5deg); }
               }
+              @keyframes chew-cow {
+                0%, 100% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(1px) rotate(1deg); }
+              }
+              @keyframes tail-cow {
+                0%, 100% { transform: rotate(0deg); }
+                50% { transform: rotate(12deg); }
+              }
+              @keyframes float-cloud {
+                0% { transform: translateX(0px); }
+                100% { transform: translateX(200px); }
+              }
+              @keyframes bounce-chick {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-3px); }
+              }
+
+              .goose-runner { animation: walk-goose 12s linear infinite; }
+              .chicken-peck { animation: peck-chicken 2s ease-in-out infinite; transform-origin: 322px 145px; }
+              .chicken-peck2 { animation: peck-chicken 1.8s ease-in-out infinite; transform-origin: 360px 150px; }
+              .cow { animation: chew-cow 3s ease-in-out infinite; }
+              .cow-tail { animation: tail-cow 1.5s ease-in-out infinite; transform-origin: 660px 130px; }
+              .chick { animation: bounce-chick 1s ease-in-out infinite; }
+              .cloud1 { animation: float-cloud 45s linear infinite alternate; }
+              .cloud2 { animation: float-cloud 60s linear infinite alternate; }
             </style>
-            <rect width="600" height="110" rx="10" fill="#0d1117"/>
-            <line x1="20" y1="90" x2="580" y2="90" stroke="#30363d" stroke-width="2" stroke-dasharray="6,6"/>
-            <g class="walk">
-              <!-- Cuerpo del ganso -->
-              <ellipse cx="40" cy="65" rx="22" ry="13" fill="#ffffff"/>
-              <!-- Cuello y cabeza -->
-              <path d="M55 60 Q65 30 62 22 L72 22 Q75 35 63 63 Z" fill="#ffffff"/>
-              <circle cx="67" cy="22" r="7" fill="#ffffff"/>
-              <!-- Ojo -->
-              <circle cx="69" cy="20" r="1.5" fill="#0d1117"/>
-              <!-- Pico naranja -->
-              <polygon points="73,20 86,23 73,26" fill="#ff7b00"/>
-              <!-- Patas -->
-              <line x1="35" y1="77" x2="32" y2="90" stroke="#ff7b00" stroke-width="3"/>
-              <line x1="45" y1="77" x2="48" y2="90" stroke="#ff7b00" stroke-width="3"/>
-              <!-- Texto HONK -->
-              <text x="78" y="15" font-size="14" class="honk">HONK!</text>
+
+            <defs>
+              <!-- Degradado del cielo campestre nocturno/atardecer suave -->
+              <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#0a0f1d"/>
+                <stop offset="100%" stop-color="#141d34"/>
+              </linearGradient>
+              <linearGradient id="grass" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1a3a2a"/>
+                <stop offset="100%" stop-color="#10251a"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Fondo -->
+            <rect width="800" height="200" rx="12" fill="url(#sky)"/>
+            
+            <!-- Estrellas lejanas -->
+            <circle cx="70" cy="30" r="1" fill="#fff" opacity="0.6"/>
+            <circle cx="180" cy="25" r="1.5" fill="#fff" opacity="0.4"/>
+            <circle cx="290" cy="40" r="1" fill="#fff" opacity="0.5"/>
+            <circle cx="420" cy="20" r="1.2" fill="#fff" opacity="0.7"/>
+            <circle cx="560" cy="35" r="1" fill="#fff" opacity="0.4"/>
+            <circle cx="680" cy="25" r="1.5" fill="#fff" opacity="0.6"/>
+            <circle cx="750" cy="45" r="1" fill="#fff" opacity="0.5"/>
+
+            <!-- Nubes flotantes -->
+            <g class="cloud1" opacity="0.15">
+              <path d="M50 40 a15 15 0 0 1 25 -5 a18 18 0 0 1 28 4 a15 15 0 0 1 10 14 h-63 z" fill="#fff"/>
             </g>
+            <g class="cloud2" opacity="0.12">
+              <path d="M480 30 a12 12 0 0 1 20 -4 a15 15 0 0 1 24 3 a12 12 0 0 1 8 11 h-52 z" fill="#fff"/>
+            </g>
+
+            <!-- Colinas de fondo -->
+            <path d="M 0 150 Q 150 125 320 145 T 600 135 T 800 140 L 800 200 L 0 200 Z" fill="#122a1e"/>
+            <path d="M 0 160 Q 200 145 420 155 T 800 150 L 800 200 L 0 200 Z" fill="url(#grass)"/>
+
+            <!-- GRANERO ROJO (Barn) -->
+            <g transform="translate(480, 75)">
+              <!-- Base y techo -->
+              <polygon points="10,65 10,35 45,10 80,35 80,65" fill="#a82828"/>
+              <polygon points="5,35 45,6 85,35" fill="#4a1212"/>
+              <rect x="22" y="38" width="46" height="27" fill="#801c1c"/>
+              <!-- Puertas del granero con la X -->
+              <rect x="28" y="42" width="16" height="23" fill="#fafafa"/>
+              <rect x="46" y="42" width="16" height="23" fill="#fafafa"/>
+              <line x1="28" y1="42" x2="44" y2="65" stroke="#a82828" stroke-width="2"/>
+              <line x1="44" y1="42" x2="28" y2="65" stroke="#a82828" stroke-width="2"/>
+              <line x1="46" y1="42" x2="62" y2="65" stroke="#a82828" stroke-width="2"/>
+              <line x1="62" y1="42" x2="46" y2="65" stroke="#a82828" stroke-width="2"/>
+              <!-- Ventana del desván -->
+              <rect x="40" y="22" width="10" height="10" fill="#f5b041"/>
+              <line x1="45" y1="22" x2="45" y2="32" stroke="#4a1212" stroke-width="1"/>
+              <line x1="40" y1="27" x2="50" y2="27" stroke="#4a1212" stroke-width="1"/>
+              <!-- Silo a un lado -->
+              <rect x="85" y="25" width="22" height="40" fill="#707b7c" rx="2"/>
+              <path d="M85 25 a11 11 0 0 1 22 0 z" fill="#a93226"/>
+            </g>
+
+            <!-- Tractor clásico en miniatura -->
+            <g transform="translate(140, 130)">
+              <rect x="15" y="15" width="22" height="13" fill="#229954" rx="2"/>
+              <rect x="10" y="20" width="10" height="8" fill="#1e8449"/>
+              <rect x="26" y="5" width="8" height="12" fill="#d35400" rx="1"/>
+              <line x1="13" y1="12" x2="13" y2="22" stroke="#111" stroke-width="2"/>
+              <!-- Ruedas -->
+              <circle cx="12" cy="26" r="6" fill="#1b1e24" stroke="#5d6d7e" stroke-width="1.5"/>
+              <circle cx="30" cy="24" r="10" fill="#1b1e24" stroke="#5d6d7e" stroke-width="2"/>
+              <circle cx="30" cy="24" r="4" fill="#f4d03f"/>
+              <circle cx="12" cy="26" r="2.5" fill="#f4d03f"/>
+            </g>
+
+            <!-- Cerca de madera (Fence) -->
+            <g stroke="#5c4033" stroke-width="2.5" opacity="0.8">
+              <line x1="40" y1="165" x2="110" y2="165"/>
+              <line x1="40" y1="173" x2="110" y2="173"/>
+              <line x1="45" y1="158" x2="45" y2="182"/>
+              <line x1="75" y1="158" x2="75" y2="182"/>
+              <line x1="105" y1="158" x2="105" y2="182"/>
+
+              <line x1="590" y1="162" x2="780" y2="162"/>
+              <line x1="590" y1="170" x2="780" y2="170"/>
+              <line x1="600" y1="155" x2="600" y2="180"/>
+              <line x1="640" y1="155" x2="640" y2="180"/>
+              <line x1="680" y1="155" x2="680" y2="180"/>
+              <line x1="720" y1="155" x2="720" y2="180"/>
+              <line x1="760" y1="155" x2="760" y2="180"/>
+            </g>
+
+            <!-- Árboles y vegetación -->
+            <g fill="#143d26">
+              <circle cx="35" cy="142" r="18"/>
+              <circle cx="50" cy="145" r="14"/>
+              <circle cx="115" cy="140" r="15"/>
+              <circle cx="750" cy="135" r="18"/>
+              <circle cx="770" cy="138" r="14"/>
+            </g>
+
+            <!-- VACA 1 (Pastando, masticando) -->
+            <g class="cow" transform="translate(620, 135)">
+              <!-- Cola -->
+              <line class="cow-tail" x1="5" y1="18" x2="-2" y2="30" stroke="#000" stroke-width="2"/>
+              <!-- Cuerpo -->
+              <rect x="5" y="10" width="38" height="22" fill="#ffffff" rx="5"/>
+              <!-- Manchas negras -->
+              <path d="M10 10 Q14 16 18 10 Z" fill="#111"/>
+              <path d="M22 15 Q26 25 32 18 Q28 12 22 15 Z" fill="#111"/>
+              <path d="M12 24 Q16 28 20 22 Q14 20 12 24 Z" fill="#111"/>
+              <!-- Patas -->
+              <rect x="9" y="32" width="4" height="12" fill="#ffffff"/>
+              <rect x="15" y="32" width="4" height="12" fill="#ffffff"/>
+              <rect x="30" y="32" width="4" height="12" fill="#ffffff"/>
+              <rect x="36" y="32" width="4" height="12" fill="#ffffff"/>
+              <rect x="9" y="42" width="4" height="2" fill="#222"/>
+              <rect x="15" y="42" width="4" height="2" fill="#222"/>
+              <rect x="30" y="42" width="4" height="2" fill="#222"/>
+              <rect x="36" y="42" width="4" height="2" fill="#222"/>
+              <!-- Cuello y Cabeza -->
+              <rect x="38" y="5" width="10" height="14" fill="#ffffff"/>
+              <polygon points="38,5 45,2 48,12 38,15" fill="#ffffff"/>
+              <circle cx="45" cy="5" r="1.5" fill="#000"/> <!-- Ojo -->
+              <path d="M44 3 L42 0" stroke="#7f8c8d" stroke-width="1.5"/> <!-- Cuerno -->
+              <!-- Hocico rosa -->
+              <rect x="43" y="10" width="8" height="6" fill="#f5b7b1" rx="1"/>
+              <circle cx="48" cy="13" r="0.8" fill="#c0392b"/>
+              <circle cx="36" cy="18" r="4" fill="#f5b7b1" opacity="0.7"/> <!-- Ubre -->
+            </g>
+
+            <!-- VACA 2 (Más pequeña al fondo) -->
+            <g class="cow" transform="translate(425, 138) scale(0.85)">
+              <rect x="5" y="10" width="36" height="20" fill="#ffffff" rx="4"/>
+              <path d="M10 10 Q15 18 20 10 Z" fill="#111"/>
+              <path d="M26 13 Q32 20 35 12 Z" fill="#111"/>
+              <rect x="9" y="30" width="3.5" height="10" fill="#ffffff"/>
+              <rect x="14" y="30" width="3.5" height="10" fill="#ffffff"/>
+              <rect x="28" y="30" width="3.5" height="10" fill="#ffffff"/>
+              <rect x="33" y="30" width="3.5" height="10" fill="#ffffff"/>
+              <rect x="36" y="6" width="9" height="12" fill="#ffffff"/>
+              <rect x="41" y="11" width="7" height="6" fill="#f5b7b1" rx="1"/>
+            </g>
+
+            <!-- GALLINA 1 (Picoteando) -->
+            <g class="chicken-peck">
+              <!-- Cuerpo -->
+              <ellipse cx="325" cy="155" rx="10" ry="7" fill="#d35400"/>
+              <path d="M331 151 L335 142 L329 146 Z" fill="#d35400"/> <!-- Cuello -->
+              <circle cx="335" cy="142" r="4" fill="#d35400"/> <!-- Cabeza -->
+              <polygon points="338,141 343,143 338,145" fill="#f39c12"/> <!-- Pico -->
+              <circle cx="335" cy="142" r="1" fill="#c0392b"/> <!-- Cresta -->
+              <line x1="322" y1="162" x2="320" y2="171" stroke="#f39c12" stroke-width="1.5"/>
+              <line x1="327" y1="162" x2="329" y2="171" stroke="#f39c12" stroke-width="1.5"/>
+              <path d="M316 153 L312 148 L318 150 Z" fill="#ba4a00"/> <!-- Cola -->
+            </g>
+
+            <!-- GALLINA 2 (Caminando) -->
+            <g class="chicken-peck2">
+              <ellipse cx="360" cy="158" rx="9" ry="6.5" fill="#fdfefe"/>
+              <circle cx="366" cy="146" r="3.5" fill="#fdfefe"/>
+              <polygon points="369,145 373,147 369,149" fill="#f39c12"/>
+              <path d="M366 144 L367 141" stroke="#c0392b" stroke-width="1.5"/>
+              <line x1="358" y1="164" x2="356" y2="172" stroke="#f39c12" stroke-width="1.5"/>
+              <line x1="363" y1="164" x2="364" y2="172" stroke="#f39c12" stroke-width="1.5"/>
+            </g>
+
+            <!-- POLLITOS pequeños amarillos -->
+            <g class="chick" transform="translate(378, 164)">
+              <circle cx="0" cy="0" r="3" fill="#f4d03f"/>
+              <polygon points="2,-1 5,0 2,1" fill="#e67e22"/>
+              <line x1="0" y1="3" x2="-1" y2="7" stroke="#e67e22" stroke-width="1"/>
+              <line x1="1" y1="3" x2="2" y2="7" stroke="#e67e22" stroke-width="1"/>
+            </g>
+            <g class="chick" transform="translate(387, 166)" style="animation-delay: 0.3s;">
+              <circle cx="0" cy="0" r="2.5" fill="#f4d03f"/>
+              <polygon points="2,-1 4,0 2,1" fill="#e67e22"/>
+              <line x1="0" y1="2.5" x2="-1" y2="6" stroke="#e67e22" stroke-width="1"/>
+            </g>
+
+            <!-- EL GANSO CORREDOR QUE CRUZA LA GRANJA -->
+            <g class="goose-runner" transform="translate(0, 138)">
+              <!-- Cuerpo -->
+              <ellipse cx="40" cy="30" rx="20" ry="12" fill="#ffffff"/>
+              <!-- Cuello largo y cabeza -->
+              <path d="M54 26 Q64 -2 60 -10 L71 -10 Q73 10 61 30 Z" fill="#ffffff"/>
+              <circle cx="66" cy="-9" r="6.5" fill="#ffffff"/>
+              <circle cx="68" cy="-11" r="1.5" fill="#0d1117"/>
+              <polygon points="72,-9 86,-6 72,-3" fill="#ff7b00"/>
+              <!-- Alas plegadas -->
+              <path d="M30 28 Q42 21 48 31 Q40 36 30 28" fill="#f2f2f2"/>
+              <!-- Patas en movimiento -->
+              <line x1="34" y1="42" x2="31" y2="55" stroke="#ff7b00" stroke-width="3"/>
+              <line x1="44" y1="42" x2="47" y2="55" stroke="#ff7b00" stroke-width="3"/>
+              <!-- Bocina HONK -->
+              <g opacity="0.9">
+                <text x="75" y="-18" font-family="monospace" font-weight="900" font-size="13" fill="#38BDF8">HONK!</text>
+              </g>
+            </g>
+
+            <!-- GANSO 2 (Descansando al fondo) -->
+            <g transform="translate(230, 155)">
+              <ellipse cx="20" cy="12" rx="14" ry="9" fill="#ffffff"/>
+              <path d="M30 10 Q37 -4 35 -10 L41 -10 Q43 2 34 14 Z" fill="#ffffff"/>
+              <circle cx="38" cy="-10" r="4.5" fill="#ffffff"/>
+              <circle cx="39" cy="-11" r="1" fill="#0d1117"/>
+              <polygon points="42,-10 49,-8 42,-6" fill="#ff7b00"/>
+              <line x1="16" y1="21" x2="16" y2="26" stroke="#ff7b00" stroke-width="2"/>
+              <line x1="23" y1="21" x2="23" y2="26" stroke="#ff7b00" stroke-width="2"/>
+            </g>
+
+            <!-- Suelo/Pasto en primer plano -->
+            <rect x="0" y="182" width="800" height="18" fill="#0d1f15"/>
+            <!-- Pequeños mechones de pasto en pixel-art -->
+            <path d="M 50 185 L 52 178 L 54 185 M 54 185 L 56 179 L 58 185" stroke="#27ae60" stroke-width="1.5" fill="none"/>
+            <path d="M 220 188 L 222 181 L 224 188 M 224 188 L 226 182 L 228 188" stroke="#27ae60" stroke-width="1.5" fill="none"/>
+            <path d="M 450 186 L 452 179 L 454 186 M 454 186 L 456 181 L 458 186" stroke="#27ae60" stroke-width="1.5" fill="none"/>
+            <path d="M 710 185 L 712 177 L 714 185 M 714 185 L 716 179 L 718 185" stroke="#27ae60" stroke-width="1.5" fill="none"/>
           </svg>
           EOF
       - name: Push SVG
         run: |
-          git config user.name "Goose Artist"
-          git config user.email "goose@users.noreply.github.com"
+          git config user.name "Farm Architect"
+          git config user.email "farm@users.noreply.github.com"
           git add goose.svg
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update goose animation" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Build farm landscape" && git push)
