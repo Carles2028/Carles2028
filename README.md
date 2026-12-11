@@ -16,19 +16,6 @@
 
 ---
 
-### 🪿 Estado del Ganso
-
-<!--GOOSE_START-->
-```text
-                                   _
-                               ,-"" "".
-                             ,'  ____  `.
-                           ,'  ,'    `.  `._
-__________________________;  ,'        `.  `--.___
-                         :  :    o      :
-[ HONK! ]                :  :            :
-El ganso se robo:        `.  `.        ,'
-tu taza de cafe            `.  `--..--'
-"HONK. Demasiada cafeina para ti."                     `-.____.-"
-```
-<!--GOOSE_END-->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Carles2028/Carles2028/main/goose.svg" alt="Honk Goose" />
+</p>
