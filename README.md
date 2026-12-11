@@ -13,6 +13,8 @@
 
 ---
 
-<img src="https://raw.githubusercontent.com/Carles2028/Carles2028/main/profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contributions" />
+### 🪿 Estado del Ganso
+<!--GOOSE_START-->
+<!--GOOSE_END-->
 
 
