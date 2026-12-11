@@ -1,0 +1,56 @@
+name: Animated Goose SVG
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  build-goose:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Goose SVG
+        run: |
+          cat << 'EOF' > goose.svg
+          <svg width="600" height="110" viewBox="0 0 600 110" xmlns="http://www.w3.org/2000/svg">
+            <style>
+              .walk { animation: move 8s linear infinite; }
+              .honk { animation: blink 8s linear infinite; font-family: monospace; font-weight: bold; fill: #38BDF8; }
+              @keyframes move {
+                0% { transform: translateX(-80px); }
+                100% { transform: translateX(620px); }
+              }
+              @keyframes blink {
+                0%, 35%, 55%, 100% { opacity: 0; }
+                40%, 50% { opacity: 1; }
+              }
+            </style>
+            <rect width="600" height="110" rx="10" fill="#0d1117"/>
+            <line x1="20" y1="90" x2="580" y2="90" stroke="#30363d" stroke-width="2" stroke-dasharray="6,6"/>
+            <g class="walk">
+              <!-- Cuerpo del ganso -->
+              <ellipse cx="40" cy="65" rx="22" ry="13" fill="#ffffff"/>
+              <!-- Cuello y cabeza -->
+              <path d="M55 60 Q65 30 62 22 L72 22 Q75 35 63 63 Z" fill="#ffffff"/>
+              <circle cx="67" cy="22" r="7" fill="#ffffff"/>
+              <!-- Ojo -->
+              <circle cx="69" cy="20" r="1.5" fill="#0d1117"/>
+              <!-- Pico naranja -->
+              <polygon points="73,20 86,23 73,26" fill="#ff7b00"/>
+              <!-- Patas -->
+              <line x1="35" y1="77" x2="32" y2="90" stroke="#ff7b00" stroke-width="3"/>
+              <line x1="45" y1="77" x2="48" y2="90" stroke="#ff7b00" stroke-width="3"/>
+              <!-- Texto HONK -->
+              <text x="78" y="15" font-size="14" class="honk">HONK!</text>
+            </g>
+          </svg>
+          EOF
+      - name: Push SVG
+        run: |
+          git config user.name "Goose Artist"
+          git config user.email "goose@users.noreply.github.com"
+          git add goose.svg
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update goose animation" && git push)
