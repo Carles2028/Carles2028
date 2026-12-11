@@ -2,7 +2,7 @@ name: Untitled Goose Bot
 
 on:
   schedule:
-    - cron: "0 14 * * *" # Todos los días
+    - cron: "0 14 * * *"
   workflow_dispatch:
 
 jobs:
@@ -14,15 +14,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Release the Goose
         run: |
-          python3 -c '
+          python3 << 'EOF'
           import random, re
 
           actions = [
-              ("💻 tu teclado mecánico", "HONK. Ya no puedes programar hoy."),
-              ("⭐ una estrella de tus repos", "HONK HONK. Ahora es mía."),
-              ("☕ tu taza de café", "HONK. Demasiada cafeína para ti."),
-              ("🐛 un bug de producción", "HONK. Lo solté en main, suerte."),
-              ("🖱️ el cursor de tu mouse", "HONK. Intenta hacer clic ahora.")
+              ("tu teclado mecanico", "HONK. Ya no puedes programar hoy."),
+              ("una estrella de tus repos", "HONK HONK. Ahora es mia."),
+              ("tu taza de cafe", "HONK. Demasiada cafeina para ti."),
+              ("un bug de produccion", "HONK. Lo solte en main, suerte."),
+              ("el cursor de tu mouse", "HONK. Intenta hacer clic ahora.")
           ]
 
           item, note = random.choice(actions)
@@ -30,13 +30,13 @@ jobs:
           goose = f"""```text
                                              _
                                          ,-"" "".
-                                       ,\'  ____  `.
-                                     ,\'  ,\'    `.  `._
-          __________________________;  ,\'        `.  `--.___
-                                   :  :    ●      :
+                                       ,'  ____  `.
+                                     ,'  ,'    `.  `._
+          __________________________;  ,'        `.  `--.___
+                                   :  :    o      :
           [ HONK! ]                :  :            :
-          El ganso se robó:        `.  `.        ,\'
-          {item:<24}   `.  `--..--\'
+          El ganso se robo:        `.  `.        ,'
+          {item:<26} `.  `--..--'
           "{note}"                     `-.____.-"
           ```"""
 
@@ -45,14 +45,14 @@ jobs:
 
           new_content = re.sub(
               r"(<!--GOOSE_START-->).*?(<!--GOOSE_END-->)",
-              f"\\1\n{goose}\n\\2",
+              lambda m: f"{m.group(1)}\n{goose}\n{m.group(2)}",
               content,
               flags=re.DOTALL
           )
 
           with open("README.md", "w", encoding="utf-8") as f:
               f.write(new_content)
-          '
+          EOF
       - name: Commit Goose Chaos
         run: |
           git config user.name "Untitled Goose [bot]"
