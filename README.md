@@ -12,6 +12,11 @@
 </p>
 
 ---
+</div>
+
+---
+
 ### 🪿 Estado del Ganso
+
 <!--GOOSE_START-->
 <!--GOOSE_END-->
