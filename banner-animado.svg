@@ -43,7 +43,7 @@
   </defs>
 
   <!-- Fondo de la finca -->
-  <image href="PEGA_AQUI_TU_BASE64" width="1200" height="500" preserveAspectRatio="xMidYMid slice" />
+  <image href="banner-finca.png" width="1200" height="500" preserveAspectRatio="xMidYMid slice" />
 
   <!-- Letras animadas superpuestas -->
   <foreignObject x="0" y="0" width="1200" height="320">
