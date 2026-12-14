@@ -17,5 +17,5 @@
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Carles2028/Carles2028/main/goose.svg" alt="Granja Animada" />
+  <img src="https://raw.githubusercontent.com/Carles2028/Carles2028/main/goose.svg?v=2" alt="Granja Animada" />
 </p>
