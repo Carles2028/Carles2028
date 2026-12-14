@@ -14,37 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate Farm SVG
         run: |
-          cat << 'EOF' > goose.svg
-          <svg width="800" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
-            <style>
-              @keyframes breathe {
-                0%, 100% { transform: translateY(0px); }
-                50% { transform: translateY(1.5px); }
-              }
-              @keyframes peck {
-                0%, 100% { transform: rotate(0deg); }
-                30%, 50% { transform: rotate(14deg); }
-              }
-              @keyframes hop {
-                0%, 100% { transform: translateY(0px); }
-                50% { transform: translateY(-3px); }
-              }
-              @keyframes float-heart {
-                0%, 100% { transform: translateY(0px); opacity: 0.7; }
-                50% { transform: translateY(-5px); opacity: 1; }
-              }
-              @keyframes drift {
-                0% { transform: translateX(0px); }
-                100% { transform: translateX(40px); }
-              }
-
-              .anim-breathe { animation: breathe 2.5s ease-in-out infinite; }
-              .anim-peck { animation: peck 2s ease-in-out infinite; transform-origin: 0px 10px; }
-              .anim-hop { animation: hop 1.2s ease-in-out infinite; }
-              .anim-heart { animation: float-heart 2s ease-in-out infinite; }
-              .anim-cloud { animation: drift 25s ease-in-out infinite alternate; }
-            </style>
-
+          cat << 'EOF' > granja-final.svg
+          <svg width="800" height="210" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#0a0f1d"/>
@@ -56,198 +27,247 @@ jobs:
               </linearGradient>
             </defs>
 
-            <!-- Cielo y estrellas -->
-            <rect width="800" height="200" rx="10" fill="url(#sky)"/>
-            <circle cx="60" cy="28" r="1" fill="#fff" opacity="0.6"/>
-            <circle cx="170" cy="20" r="1.3" fill="#fff" opacity="0.5"/>
+            <!-- Fondo Cielo Nocturno -->
+            <rect width="800" height="210" rx="12" fill="url(#sky)"/>
+
+            <!-- Estrellas -->
+            <circle cx="65" cy="28" r="1" fill="#fff" opacity="0.6"/>
+            <circle cx="175" cy="22" r="1.3" fill="#fff" opacity="0.5"/>
             <circle cx="310" cy="34" r="1" fill="#fff" opacity="0.4"/>
-            <circle cx="460" cy="22" r="1.2" fill="#fff" opacity="0.7"/>
+            <circle cx="460" cy="20" r="1.2" fill="#fff" opacity="0.7"/>
             <circle cx="610" cy="30" r="1" fill="#fff" opacity="0.5"/>
-            <circle cx="740" cy="24" r="1.3" fill="#fff" opacity="0.6"/>
+            <circle cx="735" cy="24" r="1.3" fill="#fff" opacity="0.6"/>
 
-            <!-- Nubes -->
-            <g transform="translate(80, 38)" opacity="0.14">
-              <path class="anim-cloud" d="M0 10 a10 10 0 0 1 18 -4 a14 14 0 0 1 22 3 a10 10 0 0 1 8 10 h-48 z" fill="#fff"/>
-            </g>
-            <g transform="translate(460, 28)" opacity="0.12">
-              <path class="anim-cloud" d="M0 10 a12 12 0 0 1 22 -3 a16 16 0 0 1 26 4 a12 12 0 0 1 10 11 h-58 z" fill="#fff"/>
+            <!-- Luna creciente -->
+            <path d="M 710 42 A 14 14 0 1 1 696 24 A 11 11 0 1 0 710 42 Z" fill="#fef08a" opacity="0.85"/>
+
+            <!-- Nubes suaves con animación nativa SVG -->
+            <g opacity="0.13" fill="#ffffff">
+              <path d="M90 48 a10 10 0 0 1 18 -4 a14 14 0 0 1 22 3 a10 10 0 0 1 8 10 h-48 z">
+                <animateTransform attributeName="transform" type="translate" values="0,0; 35,0; 0,0" dur="30s" repeatCount="indefinite"/>
+              </path>
+              <path d="M450 38 a12 12 0 0 1 22 -3 a16 16 0 0 1 26 4 a12 12 0 0 1 10 11 h-58 z">
+                <animateTransform attributeName="transform" type="translate" values="0,0; -35,0; 0,0" dur="36s" repeatCount="indefinite"/>
+              </path>
             </g>
 
-            <!-- Colina trasera y árboles al fondo -->
-            <path d="M 0 145 Q 200 125 420 140 T 800 132 L 800 200 L 0 200 Z" fill="#0d2617"/>
-            <g fill="#0f301c">
-              <circle cx="40" cy="128" r="18"/>
-              <circle cx="62" cy="125" r="20"/>
-              <circle cx="85" cy="130" r="16"/>
-              <circle cx="215" cy="128" r="17"/>
-              <circle cx="238" cy="124" r="21"/>
-              <circle cx="262" cy="130" r="16"/>
-              <circle cx="715" cy="125" r="20"/>
-              <circle cx="742" cy="120" r="22"/>
-              <circle cx="768" cy="128" r="18"/>
+            <!-- Colina trasera y Bosque de Árboles al fondo -->
+            <path d="M 0 152 Q 200 132 420 146 T 800 138 L 800 210 L 0 210 Z" fill="#0d2617"/>
+            <g fill="#10331e">
+              <!-- Grupo izquierdo -->
+              <circle cx="38" cy="134" r="18"/>
+              <circle cx="62" cy="128" r="22"/>
+              <circle cx="88" cy="135" r="17"/>
+              <!-- Grupo central-izq -->
+              <circle cx="220" cy="134" r="17"/>
+              <circle cx="245" cy="128" r="22"/>
+              <circle cx="270" cy="134" r="17"/>
+              <!-- Grupo central-der -->
+              <circle cx="430" cy="138" r="16"/>
+              <circle cx="452" cy="133" r="19"/>
+              <!-- Grupo derecho -->
+              <circle cx="715" cy="132" r="20"/>
+              <circle cx="745" cy="126" r="23"/>
+              <circle cx="772" cy="134" r="18"/>
             </g>
 
             <!-- Pradera principal -->
-            <path d="M 0 152 Q 250 140 500 150 T 800 144 L 800 200 L 0 200 Z" fill="url(#grass)"/>
+            <path d="M 0 160 Q 250 148 500 158 T 800 152 L 800 210 L 0 210 Z" fill="url(#grass)"/>
 
-            <!-- ================= GRANERO ROJO (Derecha) ================= -->
-            <g transform="translate(575, 92)">
-              <polygon points="10,65 10,32 45,6 80,32 80,65" fill="#922b21"/>
-              <polygon points="5,32 45,2 85,32" fill="#501616"/>
-              <rect x="22" y="38" width="46" height="27" fill="#6e1d15"/>
-              <rect x="28" y="42" width="16" height="23" fill="#f2f3f4"/>
-              <rect x="46" y="42" width="16" height="23" fill="#f2f3f4"/>
-              <line x1="28" y1="42" x2="44" y2="65" stroke="#922b21" stroke-width="2"/>
-              <line x1="44" y1="42" x2="28" y2="65" stroke="#922b21" stroke-width="2"/>
-              <line x1="46" y1="42" x2="62" y2="65" stroke="#922b21" stroke-width="2"/>
-              <line x1="62" y1="42" x2="46" y2="65" stroke="#922b21" stroke-width="2"/>
+            <!-- ================= GRANERO ROJO Y SILO (Derecha) ================= -->
+            <g transform="translate(590, 98)">
+              <!-- Silo -->
+              <rect x="84" y="22" width="22" height="45" fill="#566573" rx="1"/>
+              <path d="M84 22 a11 11 0 0 1 22 0 z" fill="#922b21"/>
+              <!-- Granero -->
+              <polygon points="10,67 10,32 45,6 80,32 80,67" fill="#922b21"/>
+              <polygon points="4,33 45,2 86,33" fill="#501616"/>
+              <rect x="22" y="39" width="46" height="28" fill="#6e1d15"/>
+              <rect x="28" y="43" width="16" height="24" fill="#f2f3f4"/>
+              <rect x="46" y="43" width="16" height="24" fill="#f2f3f4"/>
+              <line x1="28" y1="43" x2="44" y2="67" stroke="#922b21" stroke-width="2"/>
+              <line x1="44" y1="43" x2="28" y2="67" stroke="#922b21" stroke-width="2"/>
+              <line x1="46" y1="43" x2="62" y2="67" stroke="#922b21" stroke-width="2"/>
+              <line x1="62" y1="43" x2="46" y2="67" stroke="#922b21" stroke-width="2"/>
+              <!-- Ventana iluminada -->
               <rect x="38" y="20" width="14" height="10" fill="#f1c40f"/>
               <line x1="45" y1="20" x2="45" y2="30" stroke="#501616" stroke-width="1"/>
               <line x1="38" y1="25" x2="52" y2="25" stroke="#501616" stroke-width="1"/>
-              <!-- Silo -->
-              <rect x="85" y="22" width="22" height="43" fill="#566573" rx="1"/>
-              <path d="M85 22 a11 11 0 0 1 22 0 z" fill="#922b21"/>
             </g>
 
-            <!-- ================= CORRAL DE VACAS (Izquierda) ================= -->
+            <!-- ================= CORRAL DE VACAS (Izquierda, 100% adentro) ================= -->
             <!-- Cerca trasera del corral -->
             <g stroke="#4a3122" stroke-width="2.5">
-              <line x1="25" y1="148" x2="185" y2="148"/>
-              <line x1="25" y1="156" x2="185" y2="156"/>
+              <line x1="25" y1="154" x2="200" y2="154"/>
+              <line x1="25" y1="162" x2="200" y2="162"/>
+              <line x1="25" y1="148" x2="25" y2="175"/>
+              <line x1="200" y1="148" x2="200" y2="175"/>
             </g>
 
-            <!-- Vaca 1 (Adentro del corral) -->
-            <g transform="translate(42, 134)">
-              <g class="anim-breathe">
-                <line x1="4" y1="16" x2="-2" y2="25" stroke="#111" stroke-width="2"/>
-                <rect x="4" y="8" width="36" height="20" fill="#ffffff" rx="4"/>
-                <path d="M10 8 Q14 15 19 8 Z" fill="#111"/>
-                <path d="M23 13 Q27 21 32 15 Z" fill="#111"/>
-                <rect x="7" y="28" width="3.5" height="10" fill="#ffffff"/>
-                <rect x="13" y="28" width="3.5" height="10" fill="#ffffff"/>
-                <rect x="27" y="28" width="3.5" height="10" fill="#ffffff"/>
-                <rect x="33" y="28" width="3.5" height="10" fill="#ffffff"/>
-                <rect x="36" y="4" width="9" height="12" fill="#ffffff" rx="1"/>
-                <circle cx="41" cy="7" r="1.2" fill="#000"/>
-                <rect x="40" y="10" width="7" height="5" fill="#f5b7b1" rx="1"/>
+            <!-- Vaca 1 (De pie adentro del corral) -->
+            <g transform="translate(42, 140)">
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,1.5; 0,0" dur="2.8s" repeatCount="indefinite"/>
+                <!-- Cola -->
+                <line x1="5" y1="15" x2="0" y2="25" stroke="#111" stroke-width="2"/>
+                <!-- Cuerpo y manchas -->
+                <rect x="5" y="8" width="36" height="20" fill="#ffffff" rx="4"/>
+                <path d="M11 8 Q16 15 21 8 Z" fill="#111"/>
+                <path d="M24 13 Q29 21 34 15 Z" fill="#111"/>
+                <!-- Patas -->
+                <rect x="8" y="28" width="3.5" height="10" fill="#ffffff"/>
+                <rect x="14" y="28" width="3.5" height="10" fill="#ffffff"/>
+                <rect x="28" y="28" width="3.5" height="10" fill="#ffffff"/>
+                <rect x="34" y="28" width="3.5" height="10" fill="#ffffff"/>
+                <!-- Cabeza -->
+                <rect x="37" y="4" width="10" height="12" fill="#ffffff" rx="2"/>
+                <circle cx="43" cy="7" r="1.2" fill="#000"/>
+                <rect x="42" y="10" width="7" height="5" fill="#f5b7b1" rx="1"/>
               </g>
             </g>
 
-            <!-- Vaca 2 (Adentro del corral, a la derecha) -->
-            <g transform="translate(115, 138)">
-              <g class="anim-breathe" style="animation-delay: 0.7s;">
+            <!-- Vaca 2 (Acostada descansando adentro del corral) -->
+            <g transform="translate(102, 152)">
+              <rect x="4" y="8" width="32" height="15" fill="#ffffff" rx="5"/>
+              <path d="M11 8 Q15 14 20 8 Z" fill="#111"/>
+              <path d="M23 12 Q27 17 31 11 Z" fill="#111"/>
+              <rect x="31" y="4" width="9" height="11" fill="#ffffff" rx="2"/>
+              <circle cx="36" cy="7" r="1.1" fill="#000"/>
+              <rect x="35" y="10" width="6" height="4.5" fill="#f5b7b1" rx="1"/>
+            </g>
+
+            <!-- Vaca 3 (A la derecha adentro del corral, mirando a la izquierda) -->
+            <g transform="translate(188, 143) scale(-1, 1)">
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,1.2; 0,0" dur="3.2s" repeatCount="indefinite"/>
                 <rect x="4" y="8" width="32" height="18" fill="#ffffff" rx="4"/>
-                <path d="M12 8 Q16 14 21 8 Z" fill="#111"/>
-                <path d="M24 14 Q28 20 32 14 Z" fill="#111"/>
+                <path d="M10 8 Q15 14 20 8 Z" fill="#111"/>
                 <rect x="7" y="26" width="3" height="9" fill="#ffffff"/>
                 <rect x="12" y="26" width="3" height="9" fill="#ffffff"/>
                 <rect x="24" y="26" width="3" height="9" fill="#ffffff"/>
                 <rect x="29" y="26" width="3" height="9" fill="#ffffff"/>
-                <rect x="32" y="5" width="8" height="11" fill="#ffffff" rx="1"/>
+                <rect x="32" y="5" width="8" height="11" fill="#ffffff" rx="1.5"/>
                 <circle cx="37" cy="7" r="1" fill="#000"/>
                 <rect x="36" y="10" width="6" height="4.5" fill="#f5b7b1" rx="1"/>
               </g>
             </g>
 
-            <!-- Cerca delantera del corral (tapa un poco las patas para dar efecto 3D) -->
+            <!-- Cerca delantera del corral (cierra el corral frente a las vacas) -->
             <g stroke="#6e4b3a" stroke-width="2.5">
-              <line x1="25" y1="166" x2="185" y2="166"/>
-              <line x1="25" y1="174" x2="185" y2="174"/>
-              <line x1="25" y1="145" x2="25" y2="182"/>
-              <line x1="65" y1="145" x2="65" y2="182"/>
-              <line x1="105" y1="145" x2="105" y2="182"/>
-              <line x1="145" y1="145" x2="145" y2="182"/>
-              <line x1="185" y1="145" x2="185" y2="182"/>
+              <line x1="25" y1="172" x2="200" y2="172"/>
+              <line x1="25" y1="180" x2="200" y2="180"/>
+              <line x1="25" y1="154" x2="25" y2="187"/>
+              <line x1="68" y1="154" x2="68" y2="187"/>
+              <line x1="112" y1="154" x2="112" y2="187"/>
+              <line x1="156" y1="154" x2="156" y2="187"/>
+              <line x1="200" y1="154" x2="200" y2="187"/>
             </g>
 
-            <!-- ================= PAREJA DE GANSOS JUNTOS (Centro) ================= -->
-            <!-- Ganso (Izquierda, mirando a la derecha) -->
-            <g transform="translate(260, 146)">
-              <g class="anim-breathe">
+            <!-- ================= PAREJA DE GANSOS QUIETOS JUNTOS (Centro) ================= -->
+            <!-- Ganso (Izquierda, mirando hacia la gansa) -->
+            <g transform="translate(295, 152)">
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,1.5; 0,0" dur="2.4s" repeatCount="indefinite"/>
                 <ellipse cx="22" cy="18" rx="16" ry="10" fill="#ffffff"/>
                 <path d="M33 16 Q42 -2 39 -9 L46 -9 Q48 4 38 19 Z" fill="#ffffff"/>
                 <circle cx="43" cy="-9" r="5.5" fill="#ffffff"/>
-                <circle cx="45" cy="-10" r="1.2" fill="#0d1117"/>
+                <circle cx="45" cy="-10" r="1.3" fill="#0d1117"/>
                 <polygon points="48,-9 57,-7 48,-4" fill="#ff7b00"/>
                 <line x1="17" y1="27" x2="15" y2="36" stroke="#ff7b00" stroke-width="2.5"/>
                 <line x1="25" y1="27" x2="27" y2="36" stroke="#ff7b00" stroke-width="2.5"/>
               </g>
             </g>
 
-            <!-- Corazoncito entre los dos gansos -->
-            <g transform="translate(322, 128)">
-              <path class="anim-heart" d="M 0 3 C 0 0, -5 0, -5 3 C -5 6, 0 9, 0 11 C 0 9, 5 6, 5 3 C 5 0, 0 0, 0 3 Z" fill="#ff69b4"/>
+            <!-- Corazón flotando entre los dos gansos -->
+            <g transform="translate(362, 134)">
+              <path d="M 0 3 C 0 0, -5 0, -5 3 C -5 6, 0 9, 0 11 C 0 9, 5 6, 5 3 C 5 0, 0 0, 0 3 Z" fill="#ff69b4">
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="2s" repeatCount="indefinite"/>
+              </path>
             </g>
 
-            <!-- Gansa con MOÑO ROSA (Derecha, mirando a la izquierda hacia el ganso) -->
-            <g transform="translate(388, 146) scale(-1, 1)">
-              <g class="anim-breathe" style="animation-delay: 0.4s;">
+            <!-- Gansa con MOÑO ROSA en la cabecita (Derecha, mirando al ganso) -->
+            <g transform="translate(428, 152) scale(-1, 1)">
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,1.5; 0,0" dur="2.4s" begin="0.4s" repeatCount="indefinite"/>
                 <ellipse cx="22" cy="18" rx="15" ry="9.5" fill="#ffffff"/>
                 <path d="M33 16 Q42 -2 39 -9 L46 -9 Q48 4 38 19 Z" fill="#ffffff"/>
                 <circle cx="43" cy="-9" r="5.5" fill="#ffffff"/>
-                <circle cx="45" cy="-10" r="1.2" fill="#0d1117"/>
+                <circle cx="45" cy="-10" r="1.3" fill="#0d1117"/>
                 <polygon points="48,-9 57,-7 48,-4" fill="#ff7b00"/>
                 <!-- Moño rosa en la cabecita -->
-                <polygon points="41,-15 35,-20 35,-11" fill="#ff69b4"/>
-                <polygon points="41,-15 47,-20 47,-11" fill="#ff69b4"/>
-                <circle cx="41" cy="-15" r="2" fill="#ff1493"/>
+                <polygon points="41,-15 34,-20 35,-11" fill="#ff69b4"/>
+                <polygon points="41,-15 48,-20 47,-11" fill="#ff69b4"/>
+                <circle cx="41" cy="-15" r="2.2" fill="#ff1493"/>
                 <!-- Patas -->
                 <line x1="17" y1="27" x2="15" y2="36" stroke="#ff7b00" stroke-width="2.5"/>
                 <line x1="25" y1="27" x2="27" y2="36" stroke="#ff7b00" stroke-width="2.5"/>
               </g>
             </g>
 
-            <!-- ================= GALLINAS Y POLLITOS (Cerca del granero) ================= -->
+            <!-- ================= GALLINAS Y POLLITOS (Cerca del Granero) ================= -->
             <!-- Gallina café -->
-            <g transform="translate(460, 158)">
-              <g class="anim-peck">
+            <g transform="translate(485, 165)">
+              <g>
+                <animateTransform attributeName="transform" type="rotate" values="0 0 10; 14 0 10; 0 0 10" dur="2.2s" repeatCount="indefinite"/>
                 <ellipse cx="0" cy="8" rx="9" ry="6.5" fill="#d35400"/>
                 <circle cx="8" cy="0" r="3.5" fill="#d35400"/>
                 <polygon points="11,-1 15,1 11,3" fill="#f39c12"/>
-                <circle cx="8" cy="-3" r="1.5" fill="#c0392b"/>
+                <circle cx="8" cy="-3.5" r="1.6" fill="#c0392b"/>
                 <line x1="-2" y1="14" x2="-4" y2="22" stroke="#f39c12" stroke-width="1.5"/>
                 <line x1="3" y1="14" x2="4" y2="22" stroke="#f39c12" stroke-width="1.5"/>
               </g>
             </g>
 
             <!-- Gallina blanca -->
-            <g transform="translate(495, 160)">
-              <g class="anim-peck" style="animation-delay: 0.6s;">
+            <g transform="translate(520, 167)">
+              <g>
+                <animateTransform attributeName="transform" type="rotate" values="0 0 10; 15 0 10; 0 0 10" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
                 <ellipse cx="0" cy="8" rx="8" ry="6" fill="#fbfcfc"/>
                 <circle cx="7" cy="0" r="3.2" fill="#fbfcfc"/>
                 <polygon points="10,-1 14,1 10,3" fill="#f39c12"/>
-                <circle cx="7" cy="-3" r="1.3" fill="#c0392b"/>
+                <circle cx="7" cy="-3.2" r="1.4" fill="#c0392b"/>
                 <line x1="-2" y1="14" x2="-3" y2="21" stroke="#f39c12" stroke-width="1.5"/>
                 <line x1="2" y1="14" x2="3" y2="21" stroke="#f39c12" stroke-width="1.5"/>
               </g>
             </g>
 
-            <!-- Pollitos -->
-            <g transform="translate(518, 174)">
-              <g class="anim-hop">
+            <!-- Pollitos saltando -->
+            <g transform="translate(544, 181)">
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,-3; 0,0" dur="1.1s" repeatCount="indefinite"/>
                 <circle cx="0" cy="0" r="2.8" fill="#f4d03f"/>
                 <polygon points="2,-1 5,0 2,1" fill="#e67e22"/>
                 <line x1="0" y1="2.8" x2="0" y2="6" stroke="#e67e22" stroke-width="1"/>
               </g>
             </g>
-            <g transform="translate(528, 175)">
-              <g class="anim-hop" style="animation-delay: 0.3s;">
+            <g transform="translate(554, 182)">
+              <g>
+                <animateTransform attributeName="transform" type="translate" values="0,0; 0,-2.5; 0,0" dur="1.1s" begin="0.3s" repeatCount="indefinite"/>
                 <circle cx="0" cy="0" r="2.5" fill="#f4d03f"/>
                 <polygon points="2,-1 5,0 2,1" fill="#e67e22"/>
                 <line x1="0" y1="2.5" x2="0" y2="5.5" stroke="#e67e22" stroke-width="1"/>
               </g>
             </g>
 
-            <!-- Suelo firme en primer plano -->
-            <rect x="0" y="182" width="800" height="18" fill="#0b1b10"/>
-            <path d="M 210 185 L 212 179 L 214 185 M 214 185 L 216 180 L 218 185" stroke="#27ae60" stroke-width="1.3" fill="none"/>
-            <path d="M 415 186 L 417 180 L 419 186 M 419 186 L 421 181 L 423 186" stroke="#27ae60" stroke-width="1.3" fill="none"/>
-            <path d="M 670 185 L 672 179 L 674 185 M 674 185 L 676 180 L 678 185" stroke="#27ae60" stroke-width="1.3" fill="none"/>
+            <!-- Cerca decorativa a la derecha del granero -->
+            <g stroke="#5c4033" stroke-width="2.5" opacity="0.85">
+              <line x1="710" y1="168" x2="785" y2="168"/>
+              <line x1="710" y1="176" x2="785" y2="176"/>
+              <line x1="715" y1="161" x2="715" y2="184"/>
+              <line x1="748" y1="161" x2="748" y2="184"/>
+              <line x1="780" y1="161" x2="780" y2="184"/>
+            </g>
+
+            <!-- Suelo firme en primer plano con pastito -->
+            <rect x="0" y="188" width="800" height="22" fill="#0b1b10"/>
+            <path d="M 245 191 L 247 185 L 249 191 M 249 191 L 251 186 L 253 191" stroke="#27ae60" stroke-width="1.3" fill="none"/>
+            <path d="M 455 192 L 457 186 L 459 192 M 459 192 L 461 187 L 463 192" stroke="#27ae60" stroke-width="1.3" fill="none"/>
+            <path d="M 650 191 L 652 185 L 654 191 M 654 191 L 656 186 L 658 191" stroke="#27ae60" stroke-width="1.3" fill="none"/>
           </svg>
           EOF
       - name: Push SVG
         run: |
           git config user.name "Farm Architect"
           git config user.email "farm@users.noreply.github.com"
-          git add goose.svg
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Fix farm positions and add pink bow goose" && git push)
+          git add granja-final.svg
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Create granja-final.svg without CSS transform bugs" && git push)
