@@ -7,7 +7,7 @@
 
 ### 🛠️ Tech Stack & Tools
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=js,py,react,nodejs,git,linux" />
+  <img src="https://skillicons.dev/icons?i=c#,js,py,react,nodejs,git,linux" />
 </p>
 
 ---
